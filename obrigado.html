@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro recebido — Franquia 4 Charge</title>
+  <meta name="description" content="Recebemos seu interesse na franquia 4 Charge.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b3b22">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Cabeçalho -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="4 Charge, voltar à página da franquia"><img src="img/logo-4charge.png" alt="4 Charge" width="150" height="33"></a>
+  </div>
+</header>
+
+<main>
+  <section class="thanks">
+    <div class="container thanks__inner">
+      <svg class="form-done__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+      <h1>Cadastro recebido com sucesso!</h1>
+      <p class="lead">Recebemos seu interesse na franquia 4 Charge. Nossa equipe entrará em contato para apresentar a oportunidade, e enviaremos por e-mail a nossa Circular de Oferta de Franquia.</p>
+
+      <h2>Enquanto isso, conheça mais sobre a oportunidade</h2>
+      <div class="video thanks__video" data-library="792890" data-video="869a6dd7-1ce5-4182-b56b-9a312e7a89c8" data-title="Conheça mais sobre a oportunidade 4 Charge">
+        <img src="img/obrigado-capa.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <button type="button" class="video__play" aria-label="Assistir vídeo: Conheça mais sobre a oportunidade 4 Charge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+
+      <div class="thanks__actions">
+        <!-- Número com DDI 55: o site atual usa wa.me/44999772106, que o WhatsApp lê como Reino Unido. -->
+        <a class="btn btn--primary" target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/5544999772106?text=Oii%2C%20acabei%20de%20me%20cadastrar%20no%20site%2C%20quero%20saber%20mais%20sobre%20a%204%20Charge.">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>
+          Falar agora com o comercial</a>
+        <p class="muted small">Se preferir, aguarde o contato da nossa equipe.</p>
+        <a class="thanks__back" href="index.html">← Voltar para a página da franquia</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--solo">
+  <div class="container">
+    <div class="footer__bottom">
+      <p>© 2026 4 Charge. Todos os direitos reservados.</p>
+      <p>Condições da franquia conforme a COF vigente.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Vídeo (Bunny Stream): o player só carrega no clique
+  document.querySelectorAll('.video').forEach(function (box) {
+    box.querySelector('.video__play').addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://player.mediadelivery.net/embed/' + encodeURIComponent(box.dataset.library) + '/' +
+        encodeURIComponent(box.dataset.video) + '?autoplay=true&preload=true&responsive=true';
+      f.title = box.dataset.title;
+      f.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      box.classList.add('is-playing');
+    });
+  });
+</script>
+</body>
+</html>
