@@ -59,6 +59,17 @@ Cada pessoa vira uma linha só: o passo "contato" cria a linha e o "completo" co
 - **Ver e exportar:** no painel do Neon, **SQL Editor**, rode uma das consultas de `db/schema.sql` e exporte em CSV.
 - **LGPD:** se alguém pedir para apagar os dados, rode `delete from leads where email = '...'`. Dê acesso ao Neon só a quem precisa.
 
+### O que o webhook recebe
+
+Um POST em JSON por etapa, com o mesmo `lead_id` (o n8n deve atualizar o lead pelo `lead_id`, não criar outro):
+
+- **Cadastro:** `lead_id`, `stage` (`contato`, `completo` ou `unico`), `name`, `email`, `phone`, `city`, `capital`, `timeline`, `sales_xp`, `consent`, `form_version` (`etapas` ou `formulario-normal`).
+- **Origem em campos próprios:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_id`, `gclid`, `fbclid`, `gbraid`, `wbraid`, `msclkid`. Vêm da página do cadastro se ela tiver UTMs; senão, da primeira visita. O campo `utm_origin` diz de onde vieram.
+- **Origem completa:** `first_touch` (primeira visita, guardada por 30 dias, com `landing_url`, `landing_referrer` e `first_visit_at`) e `last_touch` (parâmetros da página no cadastro), `page_url`, `page_path`, `referrer`.
+- **Meta e aparelho:** `event_id`, `ads_consent`, `fbp`, `fbc`, `user_agent`, `ip`.
+- **Localização aproximada (pela Vercel):** `geo.city`, `geo.region`, `geo.country`.
+- **Datas:** `sent_at` (navegador) e `received_at` (servidor). Campo fixo `source: "lp-4charge-franquia"`.
+
 ## Antes de publicar
 
 - **Rastreio (`js/tracking.js`):** GTM `GTM-PSJ8HLD` (GA4 e Google Ads) e Meta Pixel `5743961442300205`, carregados só depois do aceite no banner de cookies (Consent Mode v2). No dataLayer: `lead_contact` e `lead_submitted`; na Meta: `Lead` e `CompleteRegistration`. No GTM, as conversões do Google Ads precisam de um acionador para `lead_submitted` que aceite o domínio da LP.

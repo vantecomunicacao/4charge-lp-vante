@@ -127,6 +127,40 @@ async function saveLead(lead, adsConsent) {
   );
 }
 
+// Tudo o que vai para o webhook: o lead, as UTMs e IDs de clique "abertos" em campos próprios,
+// a primeira e a última origem, os dados da Meta, o aparelho e a localização aproximada (da Vercel).
+const TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'gclid', 'fbclid', 'gbraid', 'wbraid', 'msclkid'];
+
+function webhookPayload(b, lead, req) {
+  const first = lead.attribution || {};
+  const last = {};
+  try {
+    new URL(clean(b.event_source_url, 500)).searchParams.forEach(function (v, k) { last[k] = v.slice(0, 500); });
+  } catch (e) { /* sem URL */ }
+  // Campos abertos: da página do cadastro, se ela veio de anúncio; senão, da primeira visita (sem misturar as duas)
+  const pick = TRACK_KEYS.some(function (k) { return last[k]; }) ? last : first;
+  const flat = {};
+  TRACK_KEYS.forEach(function (k) { flat[k] = pick[k] || ''; });
+  const header = function (name) { try { return decodeURIComponent(req.headers[name] || ''); } catch (e) { return ''; } };
+
+  const base = Object.assign({}, lead);
+  delete base.attribution;                     // vai como first_touch
+  return Object.assign({ source: 'lp-4charge-franquia' }, base, flat, {
+    utm_origin: pick === last ? 'pagina_do_cadastro' : (Object.keys(first).length ? 'primeira_visita' : 'sem_utm'),
+    first_touch: lead.attribution,             // origem da primeira visita (guardada por 30 dias)
+    last_touch: Object.keys(last).length ? last : null,  // parâmetros da página no momento do cadastro
+    page_url: clean(b.event_source_url, 500) || null,
+    form_version: lead.page_path.indexOf('formulario-normal') !== -1 ? 'formulario-normal' : 'etapas',
+    event_id: clean(b.event_id, 120),
+    ads_consent: b.ads_consent === true,
+    fbp: clean(b.fbp, 200) || null,
+    fbc: clean(b.fbc, 500) || null,
+    user_agent: clean(b.user_agent, 500) || req.headers['user-agent'] || null,
+    ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null,
+    geo: { city: header('x-vercel-ip-city'), region: header('x-vercel-ip-country-region'), country: header('x-vercel-ip-country') }
+  });
+}
+
 async function sendWebhook(lead) {
   const res = await fetch(process.env.LEAD_WEBHOOK_URL, {
     method: 'POST',
@@ -204,7 +238,7 @@ module.exports = async function handler(req, res) {
   // se os dois estão configurados e os dois falharam, o formulário mostra erro e a pessoa tenta de novo.
   const jobs = [];
   if (DB_URL) jobs.push(['banco', saveLead(lead, body.ads_consent === true)]);
-  if (process.env.LEAD_WEBHOOK_URL) jobs.push(['webhook', sendWebhook(lead)]);
+  if (process.env.LEAD_WEBHOOK_URL) jobs.push(['webhook', sendWebhook(webhookPayload(body, lead, req))]);
 
   if (!jobs.length) {
     console.warn('[lead] sem DATABASE_URL e sem LEAD_WEBHOOK_URL; lead recebido mas não guardado:', lead.lead_id, lead.stage);

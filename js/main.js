@@ -119,6 +119,9 @@
     ATTR_FIELDS.forEach(function (k) { var v = params.get(k); if (v) data[k] = v.slice(0, 500); });
     if (!Object.keys(data).length || readAttribution()) return;
     data.landing_page = location.pathname;
+    data.landing_url = location.href.split('#')[0].slice(0, 500);
+    data.landing_referrer = (document.referrer || '').slice(0, 500);
+    data.first_visit_at = new Date().toISOString();
     try { localStorage.setItem(ATTR_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* ignora */ }
   })();
 
