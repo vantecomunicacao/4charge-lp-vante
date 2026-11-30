@@ -1,0 +1,9 @@
+{
+  "name": "4charge-lp",
+  "private": true,
+  "description": "LP de franquia da 4 Charge (site estático + função api/lead.js na Vercel)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

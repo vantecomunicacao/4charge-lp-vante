@@ -5,22 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Franquia de Mídia Indoor por R$ 15.900 | 4 Charge</title>
   <meta name="description" content="Franquia 4 Charge: comece com 3 totens carregadores com tela por R$ 15.900 e venda publicidade mensal na sua cidade. Conheça o modelo de negócio.">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0b3b22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="img/video-capa.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=20261126">
+  <link rel="stylesheet" href="css/etapas.css?v=20261126">
 </head>
 <body>
-
-<!-- Barra superior -->
-<div class="topbar">
-  <div class="container topbar__inner">
-    <p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-      Franquia 4 Charge: comece com 3 totens carregadores com tela por R$ 15.900.</p>
-    <p class="topbar__right">Rede nacional desde 2019 · Sede em Campo Mourão/PR</p>
-  </div>
-</div>
 
 <!-- Cabeçalho -->
 <header class="header" id="topo">
@@ -38,27 +35,20 @@
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <span class="pill"><i class="dot"></i>Franquia 4 Charge · Publicidade digital</span>
         <h1>Franquia de mídia indoor para ter uma <span class="hl">renda extra</span> com publicidade.</h1>
         <p class="lead">Comece com 3 totens carregadores com tela e venda anúncios mensais para negócios da sua cidade.</p>
 
         <div class="hero__ctas">
           <a class="btn btn--primary" href="#apresentacao">Receber apresentação
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="#simulador">Ver o simulador</a>
+          <a class="btn btn--ghost" href="#simulador"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18.5h.01M12 18.5h.01"/></svg>Ver simulador de ganhos</a>
         </div>
 
         <dl class="hero__kpis">
           <div><dt>Investimento inicial</dt><dd>R$ 15.900</dd></div>
           <div><dt>Potencial bruto mensal</dt><dd>R$ 8.700</dd></div>
         </dl>
-        <p class="hero__note">Cenário de 30 anunciantes; <a href="#simulador">veja os detalhes no simulador</a>.</p>
 
-        <ul class="trust">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2z"/></svg>Desde 2019</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>+550 telas ativas</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>+100 franqueados</li>
-        </ul>
       </div>
 
       <div class="hero__media">
@@ -80,12 +70,77 @@
     </div>
   </section>
 
+  <!-- Galeria: gente da rede -->
+  <section class="section gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <h2>Por trás de cada tela, tem gente empreendendo.</h2>
+        <p>Franqueados e equipe 4 Charge levando mídia indoor para estabelecimentos de várias cidades.</p>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Fotos da rede 4 Charge">
+      <div class="marquee__track">
+        <button type="button" class="gallery__item" data-full="img/galeria/equipe-totem-mesa.webp">
+          <img src="img/galeria/equipe-totem-mesa.webp" alt="Dupla da 4 Charge segurando um display de anúncio em um estabelecimento parceiro" width="1600" height="1200">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/franqueado-totem.webp">
+          <img src="img/galeria/franqueado-totem.webp" alt="Integrante da rede 4 Charge ao lado de um totem carregador" width="840" height="630">
+        </button>
+        <button type="button" class="gallery__item gallery__item--portrait" data-full="img/carol.webp">
+          <img src="img/carol.webp" alt="Carol, franqueada 4 Charge em Ponta Grossa/PR" width="540" height="960">
+          <span class="gallery__caption">Carol · Ponta Grossa/PR</span>
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/bastidores-entrevista.webp">
+          <img src="img/galeria/bastidores-entrevista.webp" alt="Bastidores de gravação com a 4 Charge" width="686" height="386">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/lounge-4charge.webp">
+          <img src="img/galeria/lounge-4charge.webp" alt="Lounge com totem 4 Charge e pufes da marca" width="360" height="640" decoding="async">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/cafe-congelados.webp">
+          <img src="img/galeria/cafe-congelados.webp" alt="Totem 4 Charge com anúncio de comida congelada em uma cafeteria" width="482" height="640" decoding="async">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/evento-abrasel.webp">
+          <img src="img/galeria/evento-abrasel.webp" alt="Totem 4 Charge no evento Abrasel Summit 2025" width="480" height="640" decoding="async">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/academia-carregue-aqui.webp">
+          <img src="img/galeria/academia-carregue-aqui.webp" alt="Totem 4 Charge na recepção de uma academia" width="480" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/restaurante-produtora.webp">
+          <img src="img/galeria/restaurante-produtora.webp" alt="Totem 4 Charge com anúncio de produtora de vídeo em um restaurante" width="288" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/academia-armarios.webp">
+          <img src="img/galeria/academia-armarios.webp" alt="Totem 4 Charge ao lado dos armários de uma academia" width="1137" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/cafe-lavanderia.webp">
+          <img src="img/galeria/cafe-lavanderia.webp" alt="Totem 4 Charge com anúncio de lavanderia em uma cafeteria" width="360" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/feira-batatec.webp">
+          <img src="img/galeria/feira-batatec.webp" alt="Totem 4 Charge em uma feira do agronegócio" width="360" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/parede-tijolos.webp">
+          <img src="img/galeria/parede-tijolos.webp" alt="Totem 4 Charge em um ambiente com parede de tijolos" width="296" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/adega-restaurante.webp">
+          <img src="img/galeria/adega-restaurante.webp" alt="Tela 4 Charge ao lado da adega de um restaurante" width="360" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/salao-carregue-aqui.webp">
+          <img src="img/galeria/salao-carregue-aqui.webp" alt="Totem 4 Charge na entrada de um salão de eventos" width="480" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/cafe-mesa.webp">
+          <img src="img/galeria/cafe-mesa.webp" alt="Totem 4 Charge ao lado das mesas de uma cafeteria" width="360" height="640" decoding="async" loading="lazy">
+        </button>
+        <button type="button" class="gallery__item" data-full="img/galeria/clinica-anuncie-aqui.webp">
+          <img src="img/galeria/clinica-anuncie-aqui.webp" alt="Totem 4 Charge com chamada para anunciantes em uma sala de espera" width="360" height="640" decoding="async" loading="lazy">
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- Renda extra (estrutura de "features") -->
   <section class="section" id="renda-extra">
     <div class="container">
       <div class="panel">
         <div class="section-head">
-          <span class="eyebrow">Renda extra</span>
           <h2>Por que a 4 Charge pode ser uma renda extra?</h2>
         </div>
 
@@ -147,7 +202,6 @@
   <section class="section" id="como-funciona">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Como você ganha dinheiro</span>
         <h2>Três passos para gerar receita com publicidade.</h2>
       </div>
       <ol class="steps">
@@ -186,10 +240,9 @@
   </section>
 
   <!-- Simulador -->
-  <section class="section section--tint" id="simulador">
+  <section class="section section--dark" id="simulador">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Simulador ilustrativo</span>
         <h2>Visualize o potencial de faturamento da sua rede de mídia.</h2>
         <p>Faturamento bruto não é lucro. Cada anunciante paga um pacote mensal para anunciar na rede toda — não por totem.</p>
       </div>
@@ -246,7 +299,6 @@
         <img src="img/totem-clinica.webp" alt="" width="340" height="1634" loading="lazy">
       </div>
       <div>
-        <span class="eyebrow">Kit inicial</span>
         <h2>Você começa com 3 pontos de publicidade, não apenas um totem.</h2>
         <p class="lead">Desde o início, você pode oferecer publicidade em diferentes pontos da sua rede.</p>
         <ul class="checks">
@@ -259,10 +311,9 @@
   </section>
 
   <!-- Rede + depoimentos (estrutura de "o que dizem") -->
-  <section class="section section--tint" id="rede">
+  <section class="section section--dark" id="rede">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Uma rede em operação</span>
         <h2>Desde 2019 levando mídia indoor a estabelecimentos de várias cidades.</h2>
       </div>
 
@@ -307,7 +358,6 @@
     <div class="container">
       <div class="panel">
         <div class="section-head">
-          <span class="eyebrow">Suporte e sistema</span>
           <h2>Ferramentas e apoio para você vender.</h2>
           <p>A tecnologia organiza o trabalho. As vendas continuam com você.</p>
         </div>
@@ -342,7 +392,6 @@
   <section class="section" id="para-quem">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Perfil</span>
         <h2>Para quem é esta franquia?</h2>
       </div>
       <div class="fit">
@@ -394,7 +443,6 @@
   <section class="section" id="perguntas">
     <div class="container container--narrow">
       <div class="section-head">
-        <span class="eyebrow">FAQ</span>
         <h2>Perguntas frequentes sobre a franquia</h2>
       </div>
       <div class="faq">
@@ -429,53 +477,21 @@
           </ul>
         </div>
 
-        <div class="form-card">
-          <form id="lead-form" novalidate aria-label="Solicitar apresentação da franquia">
-            <h3>Receba a apresentação</h3>
-            <p class="muted">Nossa equipe conversa sobre seu perfil e a operação.</p>
-
-            <div class="grid2">
-              <div class="field"><label for="f-name">Nome *</label><input id="f-name" name="name" autocomplete="name" required maxlength="200"></div>
-              <div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-              <div class="field"><label for="f-phone">WhatsApp *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required maxlength="16"></div>
-              <div class="field"><label for="f-city">Cidade / UF *</label><input id="f-city" name="city" placeholder="Ex.: Maringá/PR" required maxlength="120"></div>
-              <div class="field">
-                <label for="f-capital">Capital disponível *</label>
-                <select id="f-capital" name="capital" required>
-                  <option value="">Selecione</option>
-                  <option>Ainda estou planejando o investimento</option>
-                  <option>Tenho de R$ 15.900 a R$ 20.000</option>
-                  <option>Tenho mais de R$ 20.000</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-timeline">Prazo para decidir *</label>
-                <select id="f-timeline" name="timeline" required>
-                  <option value="">Selecione</option>
-                  <option>Até 30 dias</option>
-                  <option>1 a 3 meses</option>
-                  <option>Mais de 3 meses</option>
-                  <option>Ainda pesquisando</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-xp">Experiência com vendas (opcional)</label>
-              <select id="f-xp" name="sales_xp">
-                <option value="">Prefiro não informar</option>
-                <option>Nenhuma</option>
-                <option>Alguma experiência</option>
-                <option>Trabalho ou já trabalhei com vendas</option>
-              </select>
-            </div>
+        <div class="form-card form-card--start">
+          <form id="start-form" novalidate aria-label="Começar o cadastro">
+            <span class="step-tag">Passo 1 de 3 · leva menos de 1 minuto</span>
+            <h3>Para onde enviamos a apresentação?</h3>
+            <p class="muted">Nossa equipe fala com você pelo WhatsApp e envia a Circular de Oferta de Franquia por e-mail.</p>
+            <div class="field"><label for="s-name">Nome</label><input id="s-name" name="name" autocomplete="name" maxlength="200"></div>
+            <div class="field"><label for="s-phone">WhatsApp com DDD</label><input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16"></div>
+            <div class="field"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200"></div>
             <label class="consent">
-              <input type="checkbox" name="consent" required>
+              <input type="checkbox" role="switch" name="consent">
               <span>Aceito receber contato da 4Charge</span>
             </label>
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-            <button class="btn btn--primary btn--block" type="submit">Solicitar apresentação</button>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn--primary btn--block" type="submit">Continuar</button>
           </form>
-
         </div>
       </div>
     </div>
@@ -527,7 +543,7 @@
     </div>
     <div class="footer__bottom">
       <p>© 2026 4 Charge. Todos os direitos reservados.</p>
-      <p>Condições da franquia conforme a COF vigente.</p>
+      <p>Condições da franquia conforme a COF vigente · <a href="#" data-consent-open>Preferências de cookies</a></p>
     </div>
   </div>
 </footer>
@@ -542,6 +558,68 @@
   <div class="modal__frame"></div>
 </dialog>
 
-<script src="js/main.js"></script>
+<!-- Galeria ampliada -->
+<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+  <button type="button" class="modal__close" aria-label="Fechar foto">×</button>
+  <img src="" alt="">
+</dialog>
+
+<!-- Formulário em etapas -->
+<dialog class="lead-modal" id="lead-modal" aria-labelledby="lm-title-1">
+  <form id="lead-steps" novalidate aria-label="Solicitar apresentação da franquia">
+    <div class="lm-head">
+      <button type="button" class="lm-back" hidden>← Voltar</button>
+      <span class="lm-count">Passo <b>1</b> de 3</span>
+      <button type="button" class="lm-close" aria-label="Fechar formulário">×</button>
+    </div>
+    <div class="lm-bar" aria-hidden="true"><span></span></div>
+
+    <div class="lm-step" data-step="1">
+      <h3 id="lm-title-1">Para onde enviamos a apresentação?</h3>
+      <p class="muted">Nossa equipe fala com você pelo WhatsApp e envia a Circular de Oferta de Franquia por e-mail.</p>
+      <div class="field"><label for="f-name">Nome</label><input id="f-name" name="name" autocomplete="name" maxlength="200"></div>
+      <div class="field"><label for="f-phone">WhatsApp com DDD</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16"></div>
+      <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200"></div>
+      <label class="consent">
+        <input type="checkbox" role="switch" name="consent">
+        <span>Aceito receber contato da 4Charge</span>
+      </label>
+      <p class="form-error" role="alert" hidden></p>
+      <button type="button" class="btn btn--primary btn--block lm-next" data-next="2">Continuar</button>
+      <p class="lm-trust"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem compromisso. Seus dados são usados só para este contato.</p>
+    </div>
+
+    <div class="lm-step" data-step="2" hidden>
+      <h3 id="lm-title-2">Quanto você tem disponível para investir?</h3>
+      <p class="muted">Assim preparamos a apresentação certa para o seu momento.</p>
+      <div class="choice-list" role="radiogroup" aria-labelledby="lm-title-2">
+        <label class="choice"><input type="radio" name="capital" value="Tenho mais de R$ 20.000"><span>Tenho mais de R$ 20.000</span></label>
+        <label class="choice"><input type="radio" name="capital" value="Tenho de R$ 15.900 a R$ 20.000"><span>Tenho de R$ 15.900 a R$ 20.000</span></label>
+        <label class="choice"><input type="radio" name="capital" value="Ainda estou planejando o investimento"><span>Ainda estou planejando o investimento</span></label>
+      </div>
+    </div>
+
+    <div class="lm-step" data-step="3" hidden>
+      <h3 id="lm-title-3">Onde e quando você quer começar?</h3>
+      <div class="field">
+        <label for="f-city">Em qual cidade você quer operar?</label>
+        <input id="f-city" name="city" placeholder="Ex.: Maringá/PR" maxlength="120" autocomplete="address-level2">
+      </div>
+      <p class="field-label" id="lm-timeline">Quando pretende decidir?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="lm-timeline">
+        <label class="chip"><input type="radio" name="timeline" value="Até 30 dias"><span>Até 30 dias</span></label>
+        <label class="chip"><input type="radio" name="timeline" value="1 a 3 meses"><span>1 a 3 meses</span></label>
+        <label class="chip"><input type="radio" name="timeline" value="Mais de 3 meses"><span>Mais de 3 meses</span></label>
+        <label class="chip"><input type="radio" name="timeline" value="Ainda pesquisando"><span>Ainda pesquisando</span></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit">Quero receber a apresentação</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/tracking.js?v=20261126"></script>
+<script src="js/main.js?v=20261126"></script>
+<script src="js/etapas.js?v=20261126"></script>
 </body>
 </html>
