@@ -1,0 +1,19 @@
+/* ------------------------------------------------------------------
+   Versão 2: destaque laranja #E34700 no lugar do âmbar.
+   Carregado depois de etapas.css, só na index-v2.html.
+   Texto dos botões em branco: o verde-escuro sobre esse laranja
+   fica com contraste baixo (≈3:1); branco dá ≈4:1 e 5:1 no hover.
+   ------------------------------------------------------------------ */
+:root {
+  --accent: #e34700;
+  --accent-600: #c23d00;
+}
+
+.btn--primary, .sticky-cta, .video__play { color: #fff; }
+.btn--primary:hover, .sticky-cta:hover { color: #fff; }
+
+/* Marca-texto dos títulos: laranja mais claro para o texto escuro continuar legível */
+.hl { background: linear-gradient(transparent 60%, #ffb28c 60%, #ffb28c 92%, transparent 92%); }
+
+/* Estrela da barra do topo acompanha o novo destaque */
+.topbar .ico { color: #ff7a3d; fill: #ff7a3d; }

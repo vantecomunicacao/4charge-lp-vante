@@ -4,3 +4,4 @@
 .vercel
 _teste-*.html
 node_modules
+.claude
