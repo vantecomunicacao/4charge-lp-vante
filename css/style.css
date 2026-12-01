@@ -92,9 +92,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .video__label { position: absolute; left: 16px; top: 14px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
 .video.is-playing .video__play, .video.is-playing .video__label { display: none; }
 .hero__totem { position: absolute; right: 0; bottom: -150px; width: 86px; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .25)); }
-.float-card { position: absolute; left: -26px; bottom: 6px; background: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); display: grid; }
-.float-card__label { font-size: 12px; color: var(--muted); }
-.float-card strong { font: 800 22px/1.2 var(--font-display); color: var(--green); }
+.float-card { position: absolute; left: -20px; bottom: 8px; background: #fff; border-radius: 999px; padding: 7px 14px; box-shadow: var(--shadow); display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.float-card strong { font: 800 16px/1.2 var(--font-display); color: var(--green); }
 .float-card__sub { font-size: 12px; color: var(--muted); }
 
 /* Galeria */
@@ -366,7 +365,7 @@ input[type="range"] { width: 100%; margin: 14px 0 4px; accent-color: var(--green
   .hero__kpis { order: 6; }
   .hero__note { order: 7; }
   .trust { order: 8; }
-  .hero__media { padding: 28px 28px 28px 0; }
+  .hero__media { padding: 28px 28px 48px 0; }
   .hero__totem { display: none; }
   .features, .cards3 { grid-template-columns: 1fr; }
   .feature__top { min-height: 0; }
@@ -397,8 +396,8 @@ input[type="range"] { width: 100%; margin: 14px 0 4px; accent-color: var(--green
   .trust li { padding-right: 12px; margin-right: 12px; font-size: 13px; }
   .hero__media { padding: 20px 14px 36px 0; }
   .hero__blob { inset: 0 0 0 28px; border-radius: 28px 28px 80px 28px; }
-  .float-card { left: 8px; bottom: 0; padding: 8px 12px; }
-  .float-card strong { font-size: 18px; }
+  .float-card { left: 8px; bottom: 4px; padding: 6px 12px; }
+  .float-card strong { font-size: 15px; }
   .section { padding: 56px 0; }
   .panel { padding: 36px 18px; border-radius: 24px; }
   .section-head { margin-bottom: 32px; }
