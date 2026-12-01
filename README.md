@@ -7,6 +7,8 @@ Landing page de captação de franqueados da 4 Charge. Site estático (HTML, CSS
 - `index.html`: LP principal, com o formulário em 3 etapas que abre numa janela (vídeo, galeria, simulador, formulário; usa `css/etapas.css` e `js/etapas.js` além dos arquivos comuns)
 - `formulario-normal.html`: mesma LP com o formulário completo numa única tela, mantida como alternativa (`noindex`)
 - `api/lead.js`: função da Vercel que recebe os leads (banco Neon, webhook e API de Conversões da Meta)
+- `api/lead-claim.js`: reserva o aviso de cada lead (uma linha e um e-mail por cadastro)
+- `privacidade.html`: política de privacidade
 - `obrigado.html`: página de obrigado, aberta após o envio de qualquer uma das versões (`noindex`)
 
 As duas versões enviam para a mesma função, `api/lead.js`.
@@ -33,6 +35,7 @@ img/
 | Variável | Obrigatória | Para quê |
 |---|---|---|
 | `DATABASE_URL` | para guardar os leads | Criada sozinha ao conectar o Neon (veja abaixo). |
+| `LEADS_API_KEY` | para o aviso único | Chave que o n8n usa para chamar `/api/lead-claim`. Fica na Vercel e no nó HTTP do n8n. |
 | `META_CAPI_TOKEN` | para a API de Conversões | Token da API de Conversões da Meta. Fica só na Vercel, nunca no código. |
 | `LEAD_WEBHOOK_URL` | para registrar os leads | Endereço do sistema que recebe os leads (do Igor). Sem ela, o lead é recebido mas não é guardado em lugar nenhum. |
 | `LEAD_WEBHOOK_SECRET` | não | Senha enviada no cabeçalho `Authorization: Bearer ...` para o webhook conferir que o lead veio da LP. |
@@ -69,6 +72,10 @@ Um POST em JSON por etapa, com o mesmo `lead_id` (o n8n deve atualizar o lead pe
 - **Meta e aparelho:** `event_id`, `ads_consent`, `fbp`, `fbc`, `user_agent`, `ip`.
 - **Localização aproximada (pela Vercel):** `geo.city`, `geo.region`, `geo.country`.
 - **Datas:** `sent_at` (navegador) e `received_at` (servidor). Campo fixo `source: "lp-4charge-franquia"`.
+
+### Aviso único (planilha do Igor + e-mail)
+
+`POST /api/lead-claim` com `{ "lead_id": "..." }` e o cabeçalho `x-api-key: LEADS_API_KEY`. Só a primeira chamada de cada lead recebe `claimed: true` e os dados mais completos do banco; as seguintes recebem `claimed: false`. O n8n espera um pouco depois de cada envio (contato e completo) e chama esta rota, então a planilha do Igor ganha uma única linha e o Igor recebe um único e-mail, com tudo o que a pessoa preencheu até ali.
 
 ## Antes de publicar
 

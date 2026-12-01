@@ -289,6 +289,18 @@ input[type="range"] { width: 100%; margin: 14px 0 4px; accent-color: var(--green
 .footer.footer--solo .container { border-radius: 24px; }
 .footer.footer--solo .footer__bottom { border-top: 0; padding: 22px 0; }
 
+/* Página de política de privacidade */
+.legal { padding: 56px 0 72px; }
+.legal h1 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
+.legal__updated { color: var(--muted); font-size: 14px; margin: 8px 0 28px; }
+.legal h2 { font-size: 20px; margin: 34px 0 10px; }
+.legal p, .legal li { color: #3c3c42; }
+.legal p + p { margin-top: 12px; }
+.legal ul { list-style: disc; padding-left: 22px; display: grid; gap: 6px; margin-top: 10px; }
+.legal a, .consent-banner a, .lm-trust a, .form-privacy a { color: var(--green-600); text-decoration: underline; text-underline-offset: 2px; }
+.legal__back { margin-top: 40px; }
+.form-privacy { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+
 /* Rodapé */
 .footer { color: #cfe3d6; font-size: 14.5px; padding-bottom: 32px; }
 .footer .container { background: var(--deep); border-radius: 0 0 32px 32px; padding: 0 44px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }

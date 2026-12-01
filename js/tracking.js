@@ -64,7 +64,7 @@
       banner.setAttribute('aria-label', 'Preferências de cookies');
       banner.innerHTML =
         '<p><strong>Cookies</strong> Usamos cookies do Google e da Meta para medir visitas e cadastros e melhorar nossos anúncios. ' +
-        'Sem o seu aceite, nada disso é carregado.</p>' +
+        'Sem o seu aceite, nada disso é carregado. <a href="privacidade.html">Saiba mais</a></p>' +
         '<div class="consent-banner__actions">' +
         '<button type="button" class="consent-banner__no">Recusar</button>' +
         '<button type="button" class="consent-banner__yes">Aceitar</button></div>';

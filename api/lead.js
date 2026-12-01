@@ -98,6 +98,8 @@ function ensureTable(sql) {
         ')'
       );
       await sql.query('create index if not exists leads_created_at_idx on leads (created_at desc)');
+      // quando o aviso (planilha do Igor + e-mail) já foi feito para este lead; usado por api/lead-claim.js
+      await sql.query('alter table leads add column if not exists notified_at timestamptz');
     })().catch(function (e) { tableReady = null; throw e; });
   }
   return tableReady;
