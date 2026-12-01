@@ -53,11 +53,11 @@
 }
 
 /* ------------------------------------------------------------------
-   Tema da versão em etapas: cantos menores, blocos verdes e destaque âmbar
+   Tema da versão em etapas: cantos menores, blocos verdes e destaque laranja
    ------------------------------------------------------------------ */
 :root {
-  --accent: #ffc629;
-  --accent-600: #f2b300;
+  --accent: #e34700;
+  --accent-600: #c23d00;
   --r-sm: 6px;   /* botões, campos, opções, etiquetas */
   --r-md: 10px;  /* cards, fotos, vídeo, janelas */
   --r-lg: 14px;  /* blocos grandes */
@@ -74,11 +74,12 @@
 .footer .container { border-radius: 0 0 var(--r-lg) var(--r-lg); }
 .faq summary::after { border-radius: var(--r-sm); }
 
-/* Destaque âmbar: só nos pontos de ação */
-.btn--primary, .sticky-cta { background: var(--accent); color: var(--deep); box-shadow: none; }
-.btn--primary:hover, .sticky-cta:hover { background: var(--accent-600); color: var(--deep); }
-.video__play { background: var(--accent); color: var(--deep); }
-.hl { color: var(--deep); background: linear-gradient(transparent 60%, var(--accent) 60%, var(--accent) 92%, transparent 92%); padding: 0 .06em; }
+/* Destaque laranja: só nos pontos de ação. Texto branco: o verde-escuro sobre o laranja fica com contraste baixo */
+.btn--primary, .sticky-cta { background: var(--accent); color: #fff; box-shadow: none; }
+.btn--primary:hover, .sticky-cta:hover { background: var(--accent-600); color: #fff; }
+.video__play { background: var(--accent); color: #fff; }
+/* Marca-texto num laranja claro para o título continuar legível */
+.hl { color: var(--deep); background: linear-gradient(transparent 60%, #ffb28c 60%, #ffb28c 92%, transparent 92%); padding: 0 .06em; }
 .cta-band__list li::before { color: var(--accent); }
 
 /* Blocos verde-escuros */

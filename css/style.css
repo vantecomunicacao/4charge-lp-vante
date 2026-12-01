@@ -53,7 +53,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .topbar { background: var(--deep); color: #dfeee4; font-size: 13px; }
 .topbar__inner { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; }
 .topbar p { display: flex; align-items: center; gap: 8px; }
-.topbar .ico { color: #f5c542; fill: #f5c542; stroke: none; width: 15px; height: 15px; }
+.topbar .ico { color: #ff7a3d; fill: #ff7a3d; stroke: none; width: 15px; height: 15px; }
 
 /* Cabeçalho */
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
