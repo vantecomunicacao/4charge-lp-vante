@@ -258,6 +258,14 @@ input[type="range"] { width: 100%; margin: 14px 0 4px; accent-color: var(--green
 .field input, .field select { width: 100%; min-height: 46px; border: 1.5px solid rgba(17, 17, 20, .16); border-radius: 10px; padding: 0 12px; font: 400 15px var(--font-body); background: #fff; color: var(--ink); }
 .field input:focus, .field select:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 175, 73, .18); }
 .field .is-invalid { border-color: #c53030; }
+/* WhatsApp com +55 fixo: o selo não é editável, a pessoa digita só DDD e número */
+.phone-field { display: flex; align-items: stretch; border: 1.5px solid rgba(17, 17, 20, .16); border-radius: 10px; background: #fff; overflow: hidden; }
+.phone-field__prefix { display: flex; align-items: center; gap: 7px; padding: 0 12px; background: var(--surface); border-right: 1.5px solid rgba(17, 17, 20, .12); font: 600 15px var(--font-body); color: var(--ink); white-space: nowrap; user-select: none; }
+.phone-field__flag { width: 20px; height: 14px; flex: none; }
+.field .phone-field input { border: 0; border-radius: 0; min-width: 0; flex: 1; box-shadow: none; }
+.field .phone-field input:focus { box-shadow: none; }
+.phone-field:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 175, 73, .18); }
+.phone-field:has(.is-invalid) { border-color: #c53030; }
 .consent { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink); line-height: 1.4; margin: 4px 0 16px; cursor: pointer; user-select: none; }
 /* Chave liga/desliga (continua sendo um checkbox, com teclado e leitor de tela) */
 .consent input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 999px;

@@ -107,3 +107,6 @@
   .cta-band { border-radius: var(--r-md) var(--r-md) 0 0; }
   .footer .container { border-radius: 0 0 var(--r-md) var(--r-md); }
 }
+
+/* Campo de WhatsApp com +55 segue os cantos menores desta versão */
+.phone-field { border-radius: var(--r-sm); }
