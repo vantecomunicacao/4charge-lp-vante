@@ -255,7 +255,11 @@
     var errorBox = document.getElementById('form-error');
 
     phone.addEventListener('input', function () {
-      var d = phone.value.replace(/\D/g, '').slice(0, 11);
+      // Aceita +55 e 0 na frente: tira o código do país e o zero do DDD e fica com DDD + número (até 11 dígitos).
+      var d = phone.value.replace(/\D/g, '');
+      if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+      if (d.length > 10 && d.charAt(0) === '0') d = d.slice(1);
+      d = d.slice(0, 11);
       var out = d;
       if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
       if (d.length > 7) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
