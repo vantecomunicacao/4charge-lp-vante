@@ -48,6 +48,7 @@ module.exports = async function handler(req, res) {
     const sql = neon(DB_URL);
     if (!columnReady) {
       columnReady = sql.query('alter table leads add column if not exists notified_at timestamptz')
+        .then(function () { return sql.query('alter table leads add column if not exists answers jsonb'); })
         .catch(function (e) { columnReady = null; throw e; });
     }
     await columnReady;
@@ -55,7 +56,7 @@ module.exports = async function handler(req, res) {
     // Reserva de forma atômica: só uma chamada consegue marcar notified_at
     const rows = await sql.query(
       'update leads set notified_at = now() where lead_id = $1 and notified_at is null ' +
-      'returning lead_id, stage, name, email, phone, city, capital, timeline, sales_xp, attribution, page_path, created_at, updated_at',
+      'returning lead_id, stage, name, email, phone, city, capital, timeline, sales_xp, answers, attribution, page_path, created_at, updated_at',
       [leadId]
     );
     if (rows.length) return res.status(200).json({ ok: true, claimed: true, lead: rows[0] });

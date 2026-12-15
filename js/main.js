@@ -318,7 +318,7 @@
         : Promise.resolve(console.info('FORM_ENDPOINT vazio: lead não enviado.', payload));
 
       send.then(function () {
-        var go = function () { location.href = 'obrigado.html'; };
+        var go = function () { location.href = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'obrigado.html' : '/obrigado'; };
         if (window.FourChargeTrack) window.FourChargeTrack.lead('unico', payload, go);
         else go();
       }).catch(function () {

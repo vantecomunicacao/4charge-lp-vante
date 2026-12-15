@@ -31,6 +31,22 @@ function digits(value) {
   return String(value || '').replace(/\D/g, '');
 }
 
+// Respostas extras (ex.: etapa 2 da v2-2026): objeto chave -> texto, limitado em quantidade e tamanho
+const MAX_ANSWERS = 20;
+function cleanAnswers(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const out = {};
+  let n = 0;
+  Object.keys(value).forEach(function (k) {
+    if (n >= MAX_ANSWERS || !/^[a-z0-9_]{1,40}$/.test(k)) return;
+    const v = typeof value[k] === 'number' || typeof value[k] === 'boolean' ? String(value[k]) : clean(value[k], 300);
+    if (!v) return;
+    out[k] = v;
+    n++;
+  });
+  return n ? out : null;
+}
+
 function readBody(req) {
   if (req.body && typeof req.body === 'object') return Promise.resolve(req.body);
   return new Promise(function (resolve, reject) {
@@ -58,16 +74,20 @@ function validate(b) {
 
 // Monta o lead que vai para o sistema da 4 Charge (sem os dados técnicos da Meta)
 function leadForWebhook(b) {
+  const answers = cleanAnswers(b.answers);
+  const a = answers || {};
   return {
     lead_id: clean(b.lead_id, 80),
     stage: b.stage,
     name: clean(b.name, 200),
     email: clean(b.email, 200),
     phone: clean(b.phone, 30),
-    city: clean(b.city, 120),
+    // respostas que já têm campo próprio também preenchem esse campo (cidade -> city, prazo -> timeline...)
+    city: clean(b.city, 120) || clean(a.cidade, 120),
     capital: clean(b.capital, 120),
-    timeline: clean(b.timeline, 120),
-    sales_xp: clean(b.sales_xp, 120),
+    timeline: clean(b.timeline, 120) || clean(a.momento || a.prazo, 120),
+    sales_xp: clean(b.sales_xp, 120) || clean(a.experiencia_vendas, 120),
+    answers: answers,
     consent: true,
     attribution: b.attribution && typeof b.attribution === 'object' ? b.attribution : null,
     referrer: clean(b.referrer, 500) || null,
@@ -100,6 +120,8 @@ function ensureTable(sql) {
       await sql.query('create index if not exists leads_created_at_idx on leads (created_at desc)');
       // quando o aviso (planilha do Igor + e-mail) já foi feito para este lead; usado por api/lead-claim.js
       await sql.query('alter table leads add column if not exists notified_at timestamptz');
+      // respostas extras de formulários com mais perguntas (ex.: etapa 2 da v2-2026)
+      await sql.query('alter table leads add column if not exists answers jsonb');
     })().catch(function (e) { tableReady = null; throw e; });
   }
   return tableReady;
@@ -110,8 +132,8 @@ async function saveLead(lead, adsConsent) {
   await ensureTable(sql);
   const sentAt = Date.parse(lead.sent_at) ? new Date(lead.sent_at).toISOString() : null;
   await sql.query(
-    'insert into leads (lead_id, stage, name, email, phone, city, capital, timeline, sales_xp, attribution, referrer, page_path, ads_consent, lead_sent_at) ' +
-    'values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) ' +
+    'insert into leads (lead_id, stage, name, email, phone, city, capital, timeline, sales_xp, attribution, referrer, page_path, ads_consent, lead_sent_at, answers) ' +
+    'values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) ' +
     'on conflict (lead_id) do update set ' +
     "  stage = case when leads.stage = 'completo' then leads.stage else excluded.stage end, " +
     "  name = coalesce(nullif(excluded.name, ''), leads.name), " +
@@ -122,10 +144,13 @@ async function saveLead(lead, adsConsent) {
     "  timeline = coalesce(nullif(excluded.timeline, ''), leads.timeline), " +
     "  sales_xp = coalesce(nullif(excluded.sales_xp, ''), leads.sales_xp), " +
     '  attribution = coalesce(leads.attribution, excluded.attribution), ' +
+    // junta as respostas novas com as anteriores (as novas valem quando a chave se repete)
+    "  answers = case when excluded.answers is null then leads.answers else coalesce(leads.answers, '{}'::jsonb) || excluded.answers end, " +
     '  ads_consent = excluded.ads_consent, ' +
     '  updated_at = now()',
     [lead.lead_id, lead.stage, lead.name, lead.email, lead.phone, lead.city, lead.capital, lead.timeline, lead.sales_xp,
-      lead.attribution ? JSON.stringify(lead.attribution) : null, lead.referrer, lead.page_path, adsConsent, sentAt]
+      lead.attribution ? JSON.stringify(lead.attribution) : null, lead.referrer, lead.page_path, adsConsent, sentAt,
+      lead.answers ? JSON.stringify(lead.answers) : null]
   );
 }
 
@@ -147,12 +172,13 @@ function webhookPayload(b, lead, req) {
 
   const base = Object.assign({}, lead);
   delete base.attribution;                     // vai como first_touch
-  return Object.assign({ source: 'lp-4charge-franquia' }, base, flat, {
+  const pagePath = lead.page_path || '';
+  const payload = Object.assign({ source: 'lp-4charge-franquia' }, base, flat, {
     utm_origin: pick === last ? 'pagina_do_cadastro' : (Object.keys(first).length ? 'primeira_visita' : 'sem_utm'),
     first_touch: lead.attribution,             // origem da primeira visita (guardada por 30 dias)
     last_touch: Object.keys(last).length ? last : null,  // parâmetros da página no momento do cadastro
     page_url: clean(b.event_source_url, 500) || null,
-    form_version: lead.page_path.indexOf('formulario-normal') !== -1 ? 'formulario-normal' : 'etapas',
+    form_version: pagePath.indexOf('v2-2026') !== -1 ? 'v2-2026' : (pagePath.indexOf('formulario-normal') !== -1 ? 'formulario-normal' : 'etapas'),
     event_id: clean(b.event_id, 120),
     ads_consent: b.ads_consent === true,
     fbp: clean(b.fbp, 200) || null,
@@ -161,6 +187,13 @@ function webhookPayload(b, lead, req) {
     ip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null,
     geo: { city: header('x-vercel-ip-city'), region: header('x-vercel-ip-country-region'), country: header('x-vercel-ip-country') }
   });
+  // cada resposta extra também vai "aberta", em campo próprio (sem sobrescrever os campos do lead)
+  if (lead.answers) {
+    Object.keys(lead.answers).forEach(function (k) {
+      if (!(k in payload)) payload[k] = lead.answers[k];
+    });
+  }
+  return payload;
 }
 
 async function sendWebhook(lead) {

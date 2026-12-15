@@ -18,6 +18,11 @@ create table if not exists leads (
 
 create index if not exists leads_created_at_idx on leads (created_at desc);
 
+-- Colunas acrescentadas depois (a função também as cria sozinha)
+alter table leads add column if not exists notified_at timestamptz;   -- aviso único já feito (api/lead-claim.js)
+alter table leads add column if not exists answers jsonb;             -- respostas extras, ex.: etapa 2 da v2-2026
+                                                                     -- {"estado","cidade","momento","empresario","conheceu"}
+
 -- Consultas úteis ---------------------------------------------------------
 
 -- Últimos leads
@@ -25,6 +30,9 @@ create index if not exists leads_created_at_idx on leads (created_at desc);
 
 -- Quem deixou o contato mas não terminou o cadastro
 -- select created_at, name, phone, email from leads where stage = 'contato' order by created_at desc;
+
+-- Respostas da etapa 2 da v2-2026
+-- select created_at, name, answers->>'estado' as estado, answers->>'cidade' as cidade, answers->>'empresario' as empresario, answers->>'conheceu' as conheceu from leads where answers is not null order by created_at desc;
 
 -- Leads por origem (UTM)
 -- select attribution->>'utm_source' as origem, count(*) from leads group by 1 order by 2 desc;

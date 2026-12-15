@@ -166,7 +166,7 @@
     btn.textContent = 'Enviando…';
 
     send(data).then(function () {
-      var go = function () { location.href = 'obrigado.html'; };
+      var go = function () { location.href = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'obrigado.html' : '/obrigado'; };
       if (window.FourChargeTrack) window.FourChargeTrack.lead('completo', data, go);
       else go();
     }).catch(function () {

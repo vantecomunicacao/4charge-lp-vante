@@ -72,6 +72,7 @@ Um POST em JSON por etapa, com o mesmo `lead_id` (o n8n deve atualizar o lead pe
 - **Meta e aparelho:** `event_id`, `ads_consent`, `fbp`, `fbc`, `user_agent`, `ip`.
 - **Localização aproximada (pela Vercel):** `geo.city`, `geo.region`, `geo.country`.
 - **Datas:** `sent_at` (navegador) e `received_at` (servidor). Campo fixo `source: "lp-4charge-franquia"`.
+- **Respostas extras (v2-2026):** `answers` (objeto) e cada resposta também em campo próprio: `estado`, `cidade`, `momento`, `empresario`, `conheceu`. Na v2 a etapa 1 (`/v2-2026/`) manda o `contato` e a etapa 2 (`/v2-2026/etapa-2.html`) manda o `completo`, com `form_version: "v2-2026"`. No banco ficam na coluna `answers` (jsonb).
 
 ### Aviso único (planilha do Igor + e-mail)
 
