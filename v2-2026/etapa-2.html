@@ -9,15 +9,32 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Sora:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=16">
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PSJ8HLD');</script>
-<!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','5743961442300205');fbq('track','PageView');</script>
+<!-- Google Tag Manager + Meta Pixel com carregamento adiado (velocidade).
+     A fila (dataLayer e fbq) existe desde o início: eventos disparados antes ficam guardados e são enviados quando os scripts chegam.
+     Os scripts carregam no que vier primeiro: 1,5 s depois de a página terminar de abrir, ou a primeira interação da pessoa. -->
+<script>
+window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+fbq('init','5743961442300205');fbq('track','PageView');
+(function(w,d){
+  var feito=false,EVS=['scroll','pointerdown','keydown','touchstart'];
+  function js(src){var j=d.createElement('script');j.async=true;j.src=src;d.head.appendChild(j);}
+  function carrega(){
+    if(feito)return;feito=true;
+    EVS.forEach(function(e){w.removeEventListener(e,carrega,{passive:true});});
+    js('https://www.googletagmanager.com/gtm.js?id=GTM-PSJ8HLD');
+    js('https://connect.facebook.net/en_US/fbevents.js');
+  }
+  w.carregaRastreio=carrega;
+  EVS.forEach(function(e){w.addEventListener(e,carrega,{passive:true});});
+  function depois(){setTimeout(carrega,1500);}
+  if(d.readyState==='complete')depois();else w.addEventListener('load',depois);
+})(window,document);
+</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSJ8HLD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -132,6 +149,6 @@
   </div>
 </main>
 
-<script src="js/main.js?v=12" defer></script>
+<script src="js/main.js?v=14" defer></script>
 </body>
 </html>

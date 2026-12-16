@@ -16,16 +16,33 @@
 <meta property="og:image" content="img/capa-video.webp">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Sora:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="img/capa-video.webp">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/capa-video.webp" imagesrcset="img/capa-video-640.webp 640w, img/capa-video.webp 962w" imagesizes="(min-width: 1024px) 640px, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=16">
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PSJ8HLD');</script>
-<!-- Meta Pixel -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','5743961442300205');fbq('track','PageView');</script>
+<!-- Google Tag Manager + Meta Pixel com carregamento adiado (velocidade).
+     A fila (dataLayer e fbq) existe desde o início: eventos disparados antes ficam guardados e são enviados quando os scripts chegam.
+     Os scripts carregam no que vier primeiro: 1,5 s depois de a página terminar de abrir, ou a primeira interação da pessoa. -->
+<script>
+window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+fbq('init','5743961442300205');fbq('track','PageView');
+(function(w,d){
+  var feito=false,EVS=['scroll','pointerdown','keydown','touchstart'];
+  function js(src){var j=d.createElement('script');j.async=true;j.src=src;d.head.appendChild(j);}
+  function carrega(){
+    if(feito)return;feito=true;
+    EVS.forEach(function(e){w.removeEventListener(e,carrega,{passive:true});});
+    js('https://www.googletagmanager.com/gtm.js?id=GTM-PSJ8HLD');
+    js('https://connect.facebook.net/en_US/fbevents.js');
+  }
+  w.carregaRastreio=carrega;
+  EVS.forEach(function(e){w.addEventListener(e,carrega,{passive:true});});
+  function depois(){setTimeout(carrega,1500);}
+  if(d.readyState==='complete')depois();else w.addEventListener('load',depois);
+})(window,document);
+</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSJ8HLD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -65,7 +82,7 @@
       <h1 >Fature até <mark>R$ 8.700</mark> por mês com investimento único de <span class="nowrap">R$ 15.900</span></h1>
       <p class="hero__sub">Alcance sua <strong>liberdade financeira</strong> com a nova 4 Charge.</p>
       <div class="video video--hero" data-yt="zno5SRPfFFU" data-titulo="Conheça a franquia 4 Charge">
-        <img src="img/capa-video.webp" alt="Apresentadora da 4 Charge convidando para assistir ao vídeo" width="962" height="542">
+        <img src="img/capa-video.webp" srcset="img/capa-video-640.webp 640w, img/capa-video.webp 962w" sizes="(min-width: 1024px) 640px, 100vw" alt="Apresentadora da 4 Charge convidando para assistir ao vídeo" width="962" height="542" fetchpriority="high">
         <button class="video__play" type="button" aria-label="Assistir ao vídeo de apresentação"><svg><use href="#i-play"/></svg></button>
       </div>
     </div>
@@ -100,9 +117,9 @@
       <div class="cartao-form__midia">
         <span>Visto em</span>
         <div class="cartao-form__logos">
-          <img class="m-exame" src="img/midia-exame.webp" alt="Exame" width="235" height="40" loading="lazy">
-          <img class="m-pegn" src="img/midia-pegn.webp" alt="Pequenas Empresas &amp; Grandes Negócios" width="241" height="114" loading="lazy">
-          <img class="m-uol" src="img/midia-uol.webp" alt="UOL" width="230" height="75" loading="lazy">
+          <img class="m-exame" src="img/midia-exame.webp" alt="Exame" width="235" height="40" loading="lazy" decoding="async">
+          <img class="m-pegn" src="img/midia-pegn.webp" alt="Pequenas Empresas &amp; Grandes Negócios" width="241" height="114" loading="lazy" decoding="async">
+          <img class="m-uol" src="img/midia-uol.webp" alt="UOL" width="230" height="75" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -119,14 +136,14 @@
     <div class="depo-videos">
       <figure class="depo-video reveal">
         <div class="video video--vertical" data-bunny="792890/b373aade-e726-4d17-8624-47941f8874f9" data-titulo="Depoimento de franqueado: Mateus">
-          <img src="img/depoimento-mateus.webp" alt="Mateus, franqueado 4 Charge em Pato Branco/PR" width="540" height="960" loading="lazy">
+          <img src="img/depoimento-mateus.webp" alt="Mateus, franqueado 4 Charge em Pato Branco/PR" width="540" height="960" loading="lazy" decoding="async">
           <button class="video__play" type="button" aria-label="Assistir ao depoimento do Mateus"><svg><use href="#i-play"/></svg></button>
         </div>
         <figcaption><strong>Depoimento de franqueado</strong><span>Mateus · Unidade Pato Branco/PR</span></figcaption>
       </figure>
       <figure class="depo-video reveal">
         <div class="video video--vertical" data-bunny="792890/ff9377e7-feb1-46eb-a033-a07396d4330d" data-titulo="Depoimento de franqueada: Carol">
-          <img src="img/depoimento-carol.webp" alt="Carol, franqueada 4 Charge em Ponta Grossa/PR" width="540" height="960" loading="lazy">
+          <img src="img/depoimento-carol.webp" alt="Carol, franqueada 4 Charge em Ponta Grossa/PR" width="540" height="960" loading="lazy" decoding="async">
           <button class="video__play" type="button" aria-label="Assistir ao depoimento da Carol"><svg><use href="#i-play"/></svg></button>
         </div>
         <figcaption><strong>Depoimento de franqueada</strong><span>Carol · Unidade Ponta Grossa/PR</span></figcaption>
@@ -146,13 +163,13 @@
     </header>
     <div class="carrossel reveal" data-carrossel>
       <div class="carrossel__trilho carrossel__trilho--midia" tabindex="0" aria-label="Matérias sobre a 4 Charge">
-        <a class="noticia" href="img/noticia-01.webp" target="_blank" rel="noopener"><img src="img/noticia-01.webp" alt="Matéria sobre a 4 Charge no portal Economia SC" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-02.webp" target="_blank" rel="noopener"><img src="img/noticia-02.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-03.webp" target="_blank" rel="noopener"><img src="img/noticia-03.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-04.webp" target="_blank" rel="noopener"><img src="img/noticia-04.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-05.webp" target="_blank" rel="noopener"><img src="img/noticia-05.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-06.webp" target="_blank" rel="noopener"><img src="img/noticia-06.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
-        <a class="noticia" href="img/noticia-07.webp" target="_blank" rel="noopener"><img src="img/noticia-07.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy"></a>
+        <a class="noticia" href="img/noticia-01.webp" target="_blank" rel="noopener"><img src="img/noticia-01.webp" alt="Matéria sobre a 4 Charge no portal Economia SC" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-02.webp" target="_blank" rel="noopener"><img src="img/noticia-02.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-03.webp" target="_blank" rel="noopener"><img src="img/noticia-03.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-04.webp" target="_blank" rel="noopener"><img src="img/noticia-04.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-05.webp" target="_blank" rel="noopener"><img src="img/noticia-05.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-06.webp" target="_blank" rel="noopener"><img src="img/noticia-06.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
+        <a class="noticia" href="img/noticia-07.webp" target="_blank" rel="noopener"><img src="img/noticia-07.webp" alt="Matéria sobre a 4 Charge" width="600" height="300" loading="lazy" decoding="async"></a>
       </div>
       <div class="carrossel__ctrl">
         <button class="seta seta--ant" type="button" aria-label="Matéria anterior"><svg><use href="#i-chev"/></svg></button>
@@ -275,7 +292,7 @@
 <section class="secao" id="renda-extra">
   <div class="wrap duas-col">
     <div class="totem reveal">
-      <img src="img/totem.webp" alt="Totem carregador da 4 Charge com tela para anúncios" width="300" height="600" loading="lazy">
+      <img src="img/totem.webp" alt="Totem carregador da 4 Charge com tela para anúncios" width="300" height="600" loading="lazy" decoding="async">
     </div>
     <div class="reveal">
       <h2>Tenha uma renda extra</h2>
@@ -288,9 +305,9 @@
       </ul>
       <p class="mini-titulo">Destaque na mídia nacional</p>
       <div class="logos-midia">
-        <img class="m-pegn" src="img/midia-pegn.webp" alt="Pequenas Empresas &amp; Grandes Negócios" width="241" height="114" loading="lazy">
-        <img class="m-exame" src="img/midia-exame.webp" alt="Exame" width="235" height="40" loading="lazy">
-        <img class="m-uol" src="img/midia-uol.webp" alt="UOL" width="230" height="75" loading="lazy">
+        <img class="m-pegn" src="img/midia-pegn.webp" alt="Pequenas Empresas &amp; Grandes Negócios" width="241" height="114" loading="lazy" decoding="async">
+        <img class="m-exame" src="img/midia-exame.webp" alt="Exame" width="235" height="40" loading="lazy" decoding="async">
+        <img class="m-uol" src="img/midia-uol.webp" alt="UOL" width="230" height="75" loading="lazy" decoding="async">
       </div>
       <a class="btn" href="#formulario" data-ir-form>Receber apresentação</a>
     </div>
@@ -320,7 +337,7 @@
     <div class="grade grade--3">
       <article class="card card--video reveal">
         <div class="video" data-yt="wl22YFRuYLE" data-titulo="Qual o valor dos royalties?">
-          <img src="https://i.ytimg.com/vi/wl22YFRuYLE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <img src="https://i.ytimg.com/vi/wl22YFRuYLE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
           <button class="video__play" type="button" aria-label="Assistir: qual o valor dos royalties"><svg><use href="#i-play"/></svg></button>
         </div>
         <h3>Royalties</h3>
@@ -328,7 +345,7 @@
       </article>
       <article class="card card--video reveal">
         <div class="video" data-yt="gQp_w6UXSwI" data-titulo="Qual o perfil do cliente?">
-          <img src="https://i.ytimg.com/vi/gQp_w6UXSwI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <img src="https://i.ytimg.com/vi/gQp_w6UXSwI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
           <button class="video__play" type="button" aria-label="Assistir: qual o público-alvo"><svg><use href="#i-play"/></svg></button>
         </div>
         <h3>Público-alvo</h3>
@@ -336,7 +353,7 @@
       </article>
       <article class="card card--video reveal">
         <div class="video" data-yt="ld4G6XrR_Zg" data-titulo="Como é o suporte?">
-          <img src="https://i.ytimg.com/vi/ld4G6XrR_Zg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <img src="https://i.ytimg.com/vi/ld4G6XrR_Zg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
           <button class="video__play" type="button" aria-label="Assistir: como é o suporte"><svg><use href="#i-play"/></svg></button>
         </div>
         <h3>Nosso suporte</h3>
@@ -351,7 +368,7 @@
 <section class="secao" id="sobre">
   <div class="wrap duas-col duas-col--video">
     <div class="video video--sombra reveal" data-yt="6PeG8wn2SVM" data-titulo="4 Charge: sobre nós">
-      <img src="https://i.ytimg.com/vi/6PeG8wn2SVM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+      <img src="https://i.ytimg.com/vi/6PeG8wn2SVM/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
       <button class="video__play" type="button" aria-label="Assistir: sobre a 4 Charge"><svg><use href="#i-play"/></svg></button>
     </div>
     <div class="reveal">
@@ -371,56 +388,56 @@
     <div class="marquee reveal" role="region" aria-label="Fotos da rede 4 Charge">
       <div class="marquee__track">
       <button type="button" class="galeria__item" data-full="img/galeria/equipe-totem-mesa.webp">
-        <img src="img/galeria/equipe-totem-mesa.webp" alt="Dupla da 4 Charge segurando um display de anúncio em um estabelecimento parceiro" width="1600" height="1200">
+        <img src="img/galeria/equipe-totem-mesa.webp" srcset="img/galeria/p/equipe-totem-mesa.webp 560w, img/galeria/equipe-totem-mesa.webp 907w" sizes="(max-width: 640px) 307px, 454px" alt="Dupla da 4 Charge segurando um display de anúncio em um estabelecimento parceiro" width="907" height="680" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/franqueado-totem.webp">
-        <img src="img/galeria/franqueado-totem.webp" alt="Integrante da rede 4 Charge ao lado de um totem carregador" width="840" height="630">
+        <img src="img/galeria/franqueado-totem.webp" srcset="img/galeria/p/franqueado-totem.webp 560w, img/galeria/franqueado-totem.webp 840w" sizes="(max-width: 640px) 307px, 453px" alt="Integrante da rede 4 Charge ao lado de um totem carregador" width="840" height="630" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item galeria__item--retrato" data-full="img/galeria/carol.webp">
-        <img src="img/galeria/carol.webp" alt="Carol, franqueada 4 Charge em Ponta Grossa/PR" width="540" height="960">
+        <img src="img/galeria/carol.webp" srcset="img/galeria/p/carol.webp 236w, img/galeria/carol.webp 382w" sizes="(max-width: 640px) 176px, 260px" alt="Carol, franqueada 4 Charge em Ponta Grossa/PR" width="382" height="680" loading="lazy" decoding="async">
         <span class="galeria__legenda">Carol · Ponta Grossa/PR</span>
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/bastidores-entrevista.webp">
-        <img src="img/galeria/bastidores-entrevista.webp" alt="Bastidores de gravação com a 4 Charge" width="686" height="386">
+        <img src="img/galeria/bastidores-entrevista.webp" srcset="img/galeria/p/bastidores-entrevista.webp 746w, img/galeria/bastidores-entrevista.webp 686w" sizes="(max-width: 640px) 409px, 604px" alt="Bastidores de gravação com a 4 Charge" width="686" height="386" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/lounge-4charge.webp">
-        <img src="img/galeria/lounge-4charge.webp" alt="Lounge com totem 4 Charge e pufes da marca" width="360" height="640" decoding="async">
+        <img src="img/galeria/lounge-4charge.webp" srcset="img/galeria/p/lounge-4charge.webp 236w, img/galeria/lounge-4charge.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Lounge com totem 4 Charge e pufes da marca" width="360" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/cafe-congelados.webp">
-        <img src="img/galeria/cafe-congelados.webp" alt="Totem 4 Charge com anúncio de comida congelada em uma cafeteria" width="482" height="640" decoding="async">
+        <img src="img/galeria/cafe-congelados.webp" srcset="img/galeria/p/cafe-congelados.webp 316w, img/galeria/cafe-congelados.webp 482w" sizes="(max-width: 640px) 173px, 256px" alt="Totem 4 Charge com anúncio de comida congelada em uma cafeteria" width="482" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/evento-abrasel.webp">
-        <img src="img/galeria/evento-abrasel.webp" alt="Totem 4 Charge no evento Abrasel Summit 2025" width="480" height="640" decoding="async">
+        <img src="img/galeria/evento-abrasel.webp" srcset="img/galeria/p/evento-abrasel.webp 315w, img/galeria/evento-abrasel.webp 480w" sizes="(max-width: 640px) 172px, 255px" alt="Totem 4 Charge no evento Abrasel Summit 2025" width="480" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/academia-carregue-aqui.webp">
-        <img src="img/galeria/academia-carregue-aqui.webp" alt="Totem 4 Charge na recepção de uma academia" width="480" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/academia-carregue-aqui.webp" srcset="img/galeria/p/academia-carregue-aqui.webp 315w, img/galeria/academia-carregue-aqui.webp 480w" sizes="(max-width: 640px) 172px, 255px" alt="Totem 4 Charge na recepção de uma academia" width="480" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/restaurante-produtora.webp">
-        <img src="img/galeria/restaurante-produtora.webp" alt="Totem 4 Charge com anúncio de produtora de vídeo em um restaurante" width="288" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/restaurante-produtora.webp" srcset="img/galeria/p/restaurante-produtora.webp 189w, img/galeria/restaurante-produtora.webp 288w" sizes="(max-width: 640px) 104px, 153px" alt="Totem 4 Charge com anúncio de produtora de vídeo em um restaurante" width="288" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/academia-armarios.webp">
-        <img src="img/galeria/academia-armarios.webp" alt="Totem 4 Charge ao lado dos armários de uma academia" width="1137" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/academia-armarios.webp" srcset="img/galeria/p/academia-armarios.webp 746w, img/galeria/academia-armarios.webp 1137w" sizes="(max-width: 640px) 409px, 604px" alt="Totem 4 Charge ao lado dos armários de uma academia" width="1137" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/cafe-lavanderia.webp">
-        <img src="img/galeria/cafe-lavanderia.webp" alt="Totem 4 Charge com anúncio de lavanderia em uma cafeteria" width="360" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/cafe-lavanderia.webp" srcset="img/galeria/p/cafe-lavanderia.webp 236w, img/galeria/cafe-lavanderia.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Totem 4 Charge com anúncio de lavanderia em uma cafeteria" width="360" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/feira-batatec.webp">
-        <img src="img/galeria/feira-batatec.webp" alt="Totem 4 Charge em uma feira do agronegócio" width="360" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/feira-batatec.webp" srcset="img/galeria/p/feira-batatec.webp 236w, img/galeria/feira-batatec.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Totem 4 Charge em uma feira do agronegócio" width="360" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/parede-tijolos.webp">
-        <img src="img/galeria/parede-tijolos.webp" alt="Totem 4 Charge em um ambiente com parede de tijolos" width="296" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/parede-tijolos.webp" srcset="img/galeria/p/parede-tijolos.webp 194w, img/galeria/parede-tijolos.webp 296w" sizes="(max-width: 640px) 106px, 157px" alt="Totem 4 Charge em um ambiente com parede de tijolos" width="296" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/adega-restaurante.webp">
-        <img src="img/galeria/adega-restaurante.webp" alt="Tela 4 Charge ao lado da adega de um restaurante" width="360" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/adega-restaurante.webp" srcset="img/galeria/p/adega-restaurante.webp 236w, img/galeria/adega-restaurante.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Tela 4 Charge ao lado da adega de um restaurante" width="360" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/salao-carregue-aqui.webp">
-        <img src="img/galeria/salao-carregue-aqui.webp" alt="Totem 4 Charge na entrada de um salão de eventos" width="480" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/salao-carregue-aqui.webp" srcset="img/galeria/p/salao-carregue-aqui.webp 315w, img/galeria/salao-carregue-aqui.webp 480w" sizes="(max-width: 640px) 172px, 255px" alt="Totem 4 Charge na entrada de um salão de eventos" width="480" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/cafe-mesa.webp">
-        <img src="img/galeria/cafe-mesa.webp" alt="Totem 4 Charge ao lado das mesas de uma cafeteria" width="360" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/cafe-mesa.webp" srcset="img/galeria/p/cafe-mesa.webp 236w, img/galeria/cafe-mesa.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Totem 4 Charge ao lado das mesas de uma cafeteria" width="360" height="640" loading="lazy" decoding="async">
       </button>
       <button type="button" class="galeria__item" data-full="img/galeria/clinica-anuncie-aqui.webp">
-        <img src="img/galeria/clinica-anuncie-aqui.webp" alt="Totem 4 Charge com chamada para anunciantes em uma sala de espera" width="360" height="640" decoding="async" loading="lazy">
+        <img src="img/galeria/clinica-anuncie-aqui.webp" srcset="img/galeria/p/clinica-anuncie-aqui.webp 236w, img/galeria/clinica-anuncie-aqui.webp 360w" sizes="(max-width: 640px) 129px, 191px" alt="Totem 4 Charge com chamada para anunciantes em uma sala de espera" width="360" height="640" loading="lazy" decoding="async">
       </button>
       </div>
     </div>
@@ -559,7 +576,7 @@
 
 <footer class="rodape">
   <div class="wrap rodape__in">
-    <img class="rodape__logo" src="img/logo-4charge.webp" alt="4 Charge" width="180" height="40" loading="lazy">
+    <img class="rodape__logo" src="img/logo-4charge.webp" alt="4 Charge" width="180" height="40" loading="lazy" decoding="async">
     <div>
       <p class="rodape__titulo">Siga-nos</p>
       <ul class="redes">
@@ -571,8 +588,8 @@
     <div>
       <p class="rodape__titulo">Nossos selos</p>
       <div class="selos">
-        <img src="img/selo-d4s.webp" alt="Selo D4Sign: documento sustentável, assinatura eletrônica" width="140" height="56" loading="lazy">
-        <img src="img/selo-reclame-aqui.webp" alt="Selo Reclame Aqui" width="132" height="56" loading="lazy">
+        <img src="img/selo-d4s.webp" alt="Selo D4Sign: documento sustentável, assinatura eletrônica" width="140" height="56" loading="lazy" decoding="async">
+        <img src="img/selo-reclame-aqui.webp" alt="Selo Reclame Aqui" width="132" height="56" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -625,6 +642,6 @@
       </form>
 </dialog>
 
-<script src="js/main.js?v=12" defer></script>
+<script src="js/main.js?v=14" defer></script>
 </body>
 </html>

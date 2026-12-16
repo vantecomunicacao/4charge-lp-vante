@@ -223,11 +223,12 @@
   /* ---------- Galeria (mesma da LP): carrossel que anda sozinho, arrasta, pausa no mouse; foto ampliada no clique ---------- */
   var trilhoGaleria = $('.marquee__track');
   if (trilhoGaleria) {
+    // cópias inseridas como HTML (e não com cloneNode): assim o loading="lazy" das fotos continua valendo
     $$('.galeria__item', trilhoGaleria).forEach(function (item) {
-      var copia = item.cloneNode(true);
+      trilhoGaleria.insertAdjacentHTML('beforeend', item.outerHTML);
+      var copia = trilhoGaleria.lastElementChild;
       copia.setAttribute('aria-hidden', 'true');
       copia.tabIndex = -1;
-      trilhoGaleria.appendChild(copia);
     });
     setupMarquee(trilhoGaleria);
   }
@@ -549,6 +550,8 @@
   function marcaLead(etapa, dados, pronto) {
     var feito = false;
     function fim() { if (!feito) { feito = true; if (pronto) pronto(); } }
+    // rastreio adiado: garante que GTM e Pixel comecem a carregar agora (normalmente já carregaram na 1ª interação)
+    if (typeof window.carregaRastreio === 'function') window.carregaRastreio();
     var dl = window.dataLayer = window.dataLayer || [];
     var gtm = !!(window.google_tag_manager);
     var ev = { event: etapa === 'contato' ? 'lead_contact' : 'lead_submitted', lead_type: 'franquia', lead_id: dados.lead_id,
@@ -560,7 +563,7 @@
       if (etapa === 'completo') window.fbq('track', 'CompleteRegistration', props, { eventID: dados.lead_id + '-completo' });
       else window.fbq('track', 'Lead', props, { eventID: dados.lead_id + '-contato' });
     }
-    if (pronto) setTimeout(fim, gtm ? 1500 : 400);
+    if (pronto) setTimeout(fim, gtm || window.carregaRastreio ? 1500 : 400);
   }
 
   function enviaLead(dados) {

@@ -1,3 +1,6 @@
+/* fontes no próprio site (variáveis, só latim; antes vinham do Google Fonts) */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("../fonts/montserrat-latin.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/sora-latin.woff2") format("woff2"); }
 /* 4 Charge — v2-2026 */
 :root {
   --verde: #008850;
@@ -391,12 +394,7 @@ html.trava-rolagem { overflow: hidden; }
 }
 
 /* entrada do topo da página (sem esperar rolagem) */
-.hero__texto > *, .cartao-form { animation: sobe .7s ease both; }
-.hero__texto > :nth-child(2) { animation-delay: .05s; }
-.hero__texto > :nth-child(3) { animation-delay: .1s; }
-.hero__texto > :nth-child(4) { animation-delay: .15s; }
-.hero__texto > :nth-child(5) { animation-delay: .2s; }
-.cartao-form { animation-delay: .15s; }
+/* topo sem animação de entrada: a capa do vídeo aparece assim que chega (LCP) */
 @keyframes sobe { from { opacity: 0; transform: translateY(16px); } }
 .js .reveal { transition-duration: .5s; }
 .pcs-option svg { display: none; }
